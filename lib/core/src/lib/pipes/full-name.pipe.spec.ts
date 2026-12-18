@@ -54,6 +54,14 @@ describe('FullNamePipe', () => {
         expect(pipe.transform(user)).toBe('abcXyz@gmail.com');
     });
 
+    it('should display only the name when email display is requested but the email is missing', () => {
+        expect(pipe.transform({ firstName: 'Ann' }, true)).toBe('Ann');
+    });
+
+    it('should display only the name when the email is empty', () => {
+        expect(pipe.transform({ firstName: 'Ann', email: '' }, true)).toBe('Ann');
+    });
+
     it('should display email and fullName if emailDisplayed param is true', () => {
         const user = { firstName: 'John', lastName: 'Doe', username: '', email: 'abcXyz@gmail.com' };
         expect(pipe.transform(user, true)).toBe('John Doe <abcXyz@gmail.com>');
